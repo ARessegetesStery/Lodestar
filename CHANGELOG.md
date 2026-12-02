@@ -2,6 +2,11 @@
 
 Versions follow the `[x.y.z]` tags in the commit subjects; 0.1.0 is the untagged first commit, and two commits carry `[0.1.5]`. Dates are commit dates.
 
+## 1.3.0 -- 2026-12-02
+
+- **New `peer-review` skill**: a cold, constructive cross-agent or cross-model review of another session's plan or spec before code, or of a completed phase once it lands, plus a triage mode in which the author classifies each finding of a review it receives as Agree, Half-agree or Pushback and waits for the user's ruling. It stays read-only and runs no build or test unless the user asks for one; reads every instruction file present (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) and the records of settled decisions -- the governing spec, the `sdd` ledger, the `wrap-up` report -- so it does not re-litigate them; fixes a phase review's scope before reading; and flags a review run in the session that authored the work. A review carries at most five load-bearing findings, each marked confirmed or inferred.
+- README and manifest descriptions list the new skill.
+
 ## 1.2.0 -- 2026-11-18
 
 - **Dual Claude Code and Antigravity support**: added root `plugin.json` alongside `.claude-plugin/plugin.json` so the repository loads natively as a plugin in both harnesses.
