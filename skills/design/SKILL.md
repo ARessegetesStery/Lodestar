@@ -47,7 +47,7 @@ This is the implementation's completion criterion. Settle it while the design is
 
 Work out and then present, as its own numbered section of the design:
 
-- **What is covered.** Which behaviors get automated tests, and at which level -- unit at a named boundary, integration across a named seam, end-to-end through a named entry point.
+- **What is covered.** Which behaviors get automated tests, and at which level -- unit at a named boundary, integration across a named seam, end-to-end through a named entry point. Test observable contracts and behaviors rather than internal implementation details, and cut boilerplate tests that only exercise standard-library primitives without proving a real invariant.
 - **What form.** The framework, where the tests live by path, and the exact command that runs them.
 - **What passing means.** What a green run looks like, and what completion of the work therefore gates on.
 - **Whether it will pass.** Predict each criterion's outcome before the work exists; where it turns on a quantity, put a number on it and show the number clears. A criterion you cannot predict, or whose outcome turns on something this work does not produce, is not a completion criterion for this work -- that is a design finding, not a gap to paper over. Spend the prediction where it can be wrong: a criterion that follows from the code being written at all -- a guard clause guards, an empty input returns empty -- is asserted, not predicted.
@@ -112,7 +112,7 @@ Self-review the written spec once for:
 - Requirements ambiguous to a reader with no conversation context.
 - Scope creep beyond what the user approved.
 
-Fix what you find inline. Then dispatch one reviewer to read the spec cold, for those four checks plus the one you cannot perform on your own work: any claim about how the system will behave that rests on no number. A spec can be flawlessly self-consistent about a false premise, so consistency checking rewards it and the author is the worst-placed reader to catch it. Tell the reviewer to flag only what would cause a real problem later and to leave wording preferences alone. This is not a gate -- act on what comes back and carry on.
+Fix what you find inline. Then dispatch one reviewer to read the spec cold, for those four checks plus two you are poorly placed to catch on your own work: any claim about how the system will behave that rests on no number, and any test in the Testing section that is boilerplate, vacuous, or coupled to internal implementation details instead of proving an observable behavior. A spec can be flawlessly self-consistent about a false premise, so consistency checking rewards it and the author is the worst-placed reader to catch it. Tell the reviewer to flag only what would cause a real problem later, leave wording preferences alone, and avoid adversarial over-testing that pushes the design toward defensive bloat. This is not a gate -- act on what comes back and carry on.
 
 Name the model explicitly on this dispatch and on the review in Terminal state below; an omitted model inherits this session's. The tiering policy is under Model selection in `../../shared/runs.md`.
 
