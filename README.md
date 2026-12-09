@@ -18,6 +18,7 @@ Every skill but `commit-plan` carries `disable-model-invocation: false`, so each
 - **`/lodestar:handoff`** -- Drafts a self-contained prompt that a later session, or a different agent, can pick the work up from.
 - **`/lodestar:wrap-up`** -- Reports what is still uncertain, what you may be overlooking, what changed without being asked, what was plausibly believed yet wrong, and the state a fresh session needs to review the work cold.
 - **`/lodestar:peer-review`** -- Runs a cold, constructive cross-agent or cross-model review of another session's plan, design spec, or completed phase -- or triages a peer review received from another agent -- capped to load-bearing findings without editing files.
+- **`/lodestar:review-map`** -- Orients you when you are about to read a commit range, branch, or uncommitted working tree yourself: tiers every changed file by blast radius and irreversibility and surfaces implicit design precedents without editing files.
 - **`/lodestar:commit-plan`** -- Decides whether the uncommitted working tree is one commit or several, and gives the commands for you to run: subject lines in the repository's own convention, no body, no attribution. Invoked only by you.
 
 ## Suggested workflow

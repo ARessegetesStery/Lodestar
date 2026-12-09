@@ -2,6 +2,12 @@
 
 Versions follow the `[x.y.z]` tags in the commit subjects; 0.1.0 is the untagged first commit, and two commits carry `[0.1.5]`. Dates are commit dates.
 
+## 1.4.0 -- 2026-12-09
+
+- **New `review-map` skill**: orients a human owner who is about to read a commit range, branch, or uncommitted working tree themselves, without running a defect review or editing files. It inspects every changed file's diff cold (and spot-checks the surrounding codebase or spec before novelty or pattern claims), accounts for every path with unique-file counts across three tiers ranked by blast radius and irreversibility, surfaces up to six grounded architectural precedents (explicitly labeling spec extensions and unrequested additions, and separating concrete bugs or spec contradictions into a short note below), and closes by proposing a memory or instruction-file rule only for real convention defects and waiting for go-ahead on any code change.
+- **Behavioral-test quality checks** (`design`): tightened `Testing decision` and `Self-review` to test observable contracts rather than internal details, cut boilerplate standard-library tests, and tell the cold spec reviewer to flag vacuous or over-coupled tests while avoiding adversarial over-testing.
+- README and manifest descriptions list the new skill.
+
 ## 1.3.0 -- 2026-12-02
 
 - **New `peer-review` skill**: a cold, constructive cross-agent or cross-model review of another session's plan or spec before code, or of a completed phase once it lands, plus a triage mode in which the author classifies each finding of a review it receives as Agree, Half-agree or Pushback and waits for the user's ruling. It stays read-only and runs no build or test unless the user asks for one; reads every instruction file present (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) and the records of settled decisions -- the governing spec, the `sdd` ledger, the `wrap-up` report -- so it does not re-litigate them; fixes a phase review's scope before reading; and flags a review run in the session that authored the work. A review carries at most five load-bearing findings, each marked confirmed or inferred.
